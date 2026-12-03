@@ -1,29 +1,29 @@
-#include <iostream>
-#include <cstdio>   // scanf, printf
-#include <cmath>    // sqrt, pow, abs
-#include <vector>
-#include <map>
-#include <algorithm> // sort, max, min
-#include <sstream>
+#include <bits/stdc++.h>
 using namespace std;
 
 int main(){
-   int testcases;
-   scanf("%d",&testcases);
-   for(int i=0; i<testcases; i++){
-        int relatives;
-        scanf("%d",&relatives);
-        vector<int> streets(relatives,0);
-        for(int j=0; j<relatives; j++){
-            scanf("%d",&streets[j]);
+    int testcase;
+    cin >> testcase;
+    while( testcase-- ){
+        int relative;
+        cin >> relative;
+        vector<int>street_num(relative);
+        
+        for(int i = 0; i < relative; i++){
+            cin >> street_num[i];
         }
-        sort(streets.begin(), streets.end());
-        int middle = streets[(relatives/2)];
-        int sum=0;
-        for(auto it=streets.begin(); it!=streets.end(); it++){
-            sum+=abs(*it-middle);
+        
+        sort(street_num.begin(), street_num.end());
+
+        int mid;
+        if( !(street_num.size() % 2) ) mid = (street_num.size() - 1) / 2;
+        else mid = (street_num.size() / 2);
+
+        int sum = 0;
+        for(auto it: street_num){
+            sum += abs(street_num[mid] - it);
         }
-        printf("%d\n",sum);
-   }
-   return 0;
+
+        cout << sum << endl;
+    }
 }
