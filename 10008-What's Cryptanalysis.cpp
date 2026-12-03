@@ -1,43 +1,42 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-bool cmp(pair<char, int>a, pair<char, int>b){
-    if(a.second == b.second){
-        return a.first < b.first;
+bool cmp(pair<char,int> a, pair<char,int> b){
+    if(b.second > a.second){
+        return false;
     }
-    return a.second > b.second;
+    else{
+        if(b.second == a.second && b.first < a.first){
+            return false;
+        }
+        else{
+            return true;
+        }
+    }
 }
 
 int main(){
-    int line;
-    char trash;
-    string str;
-    vector<int> counts(26, 0);
-    vector<pair<char, int>> counts_p;
-    cin >> line;
-    trash = getchar();
+    int lines;
+    string line;
+    vector<pair<char, int>> count(26);
+    for(int i = 0; i < count.size(); i++){
+        count[i] = {'A'+ i, 0};
+    }
 
-    for(int i = 0; i < line; i++){
-        getline(cin, str);
-
-        for(char c: str){
-            char up_c = toupper(c);
-            if('A' <= up_c && up_c <= 'Z'){
-                counts[up_c-'A'] += 1;
+    cin >> lines;
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    while( lines-- ){
+        getline(cin, line);
+        for(auto it: line){
+            if(isalpha(it)){
+                count[toupper(it)-'A'] = {count[toupper(it)-'A'].first, count[toupper(it)-'A'].second+1};
             }
         }
     }
-
-    for(int i = 0; i < 26; i++){
-        if(counts[i] == 0) continue;
-        counts_p.push_back(make_pair(char('A'+i), counts[i]));
-    }
-
-    sort(counts_p.begin(), counts_p.end(), cmp);
-
-    for(int i = 0; i < counts_p.size(); i++){
-        cout << counts_p[i].first << " " << counts_p[i].second << endl;
-    }
-
+    
+    sort(count.begin(), count.end(), cmp);
+    for(auto it: count){
+        if(it.second) cout << it.first << " " <<it.second << endl;
+    }  
     return 0;
 }
