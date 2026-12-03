@@ -1,33 +1,29 @@
 #include <bits/stdc++.h>
-
 using namespace std;
-int main(void){
-    ios::sync_with_stdio(false);
-    cin.tie(0);
 
-    int intv1, intv2;
-    while(cin >> intv1 >> intv2){
-        cout << intv1 << " " << intv2 <<" ";
-        if(intv2 < intv1){
-            int temp = intv2;
-            intv2 = intv1;
-            intv1 = temp;
-        }
-        int max_cycle = 0;
-        for(int i=intv1; i <= intv2; i++){
-            int cycle = 1;
-            int cur = i;
-            while(cur != 1){
-                if(cur %2 != 0){
-                    cur = 3 * cur + 1;
-                }
-                else {
-                    cur /= 2;
-                }
-                cycle ++;
-            }
-            if (cycle > max_cycle) max_cycle = cycle;
-        }
-        cout << max_cycle << endl;
+long long int algo(int i, long long int level){
+    if( i == 1) return level;
+    if( i % 2 != 0){
+        return algo(3 * i + 1, level + 1);
+    }
+    else{
+        return algo(i / 2, level + 1);
     }
 }
+
+int main(){
+    int i, j;
+    while(cin >> i >> j){
+        long long int max_level = 0;
+        cout << i << " " << j << " ";
+        int start = min(i ,j);
+        int end = max(i, j);
+        for(int k = start; k <= end; k++ ){
+            max_level = max(max_level, algo(k, 1));
+        }
+        cout << max_level << endl;
+    }
+    return 0;
+}
+
+//    This probelm's input may greater than 10,000 ... becare of it.
