@@ -3,25 +3,29 @@ using namespace std;
 
 int main(){
     int num;
-    while(cin >> num){
-        int sat_A = 0;
-        int min_A, max_A;
-        vector<int> arr(num);
+    while( cin >> num ){
+        vector<int>arr(num);
         for(int i = 0; i < num; i++){
             cin >> arr[i];
         }
-        // sort to find median value
         sort(arr.begin(), arr.end());
-        min_A = arr[(int)ceil(float(num)/2) - 1];
-        max_A = arr[num/2];
-        sat_A += count(arr.begin(), arr.end(), min_A);
-        if(min_A != max_A){
-            sat_A += count(arr.begin(), arr.end(), arr[num/2]);
+        
+        int minimum_A, num_A = 0, diff_A = 0;
+        if(arr.size() % 2){
+            minimum_A = arr[arr.size()/2];
+            for(auto it: arr){
+                if(it == minimum_A) num_A++;
+            }
+            diff_A = 1;
         }
-
-        cout << min_A << " " << sat_A << " " << max_A - min_A + 1 << endl;
-
-
+        else{
+            minimum_A = arr[(arr.size()-1)/2];
+            int maximum_A = arr[arr.size()/2];
+            for(auto it: arr){
+                if(it >= minimum_A &&  it <= maximum_A) num_A++;
+            }
+            diff_A = maximum_A - minimum_A + 1;            
+        }
+        cout << minimum_A << " " << num_A << " " << diff_A << endl;
     }
-    return 0;
 }
