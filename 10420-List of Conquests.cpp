@@ -1,23 +1,16 @@
 #include <bits/stdc++.h>
 using namespace std;
 int main(){
-    map<string, int>countries;
-    int num;
-    string country;
-    cin >> num;
-    for(int i = 0; i < num; i ++){
+    int line;
+    string temp, country, name;
+    map<string,int>counts;
+    cin >> line;
+    while( line-- ){
         cin >> country;
-        if(countries.find(country) == countries.end()){
-            countries[country] = 1;
-        }
-        else{
-            countries[country] += 1;
-        }
-        getline(cin, country);
-        cout << country <<endl;
+        counts[country] += 1;
+        getline(cin, temp);
     }
-    for(map<string, int>::iterator it = countries.begin(); it != countries.end(); it++){
-        cout << it->first << " " << it->second <<endl;
+    for(const auto &country:counts){
+        cout << country.first << " " << country.second << endl;
     }
-    return 0;
 }
