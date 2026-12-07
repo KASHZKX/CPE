@@ -1,16 +1,19 @@
-#include <iostream>
-#include <vector>
-#include <cmath>
+#include <bits/stdc++.h>
 using namespace std;
+
 int main(){
-    int cases, M, D, mod;
-    vector<int> doom = {-1, 10, 21, 7, 4, 9, 6, 11, 8, 5, 10, 7, 12};
-    vector<string> days = {"Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"};
-    cin >> cases;
-    for(int i = 0; i < cases; i++){
-        cin >> M >> D;
-        mod = (D - doom[M]) % 7;
-        cout << days[(mod+7)%7] <<endl;
+    vector<int>day_num={31,28,31,30,31,30,31,31,30,31,30};
+    vector<string>days={"Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday"};
+    int testcase;
+    cin >> testcase;
+    while(testcase--){
+        int m, d, sum = 0;
+        cin >> m >> d;
+        for(int i = 0; i < m - 1; i++){
+            sum += day_num[i];
+        }
+        sum += d - 1;
+        cout << days[sum % 7] <<endl;
     }
-    return 0;
 }
+// 四閏、百不閏、四百又閏
