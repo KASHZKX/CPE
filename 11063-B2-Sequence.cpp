@@ -2,48 +2,35 @@
 using namespace std;
 
 int main(){
-    int N;
-    int round = 1;
-    while(cin >> N){
-        bool isB2 = true;
-        vector<int>arr(N,0);
-        map<int, bool> visited;
-        for(int i = 0; i < N; i++){
+    int num;
+    int index = 1;
+    while(cin >> num){
+        vector<int>arr(num);
+        bool is_B2 = true;
+        for(int i = 0; i < num; i++){
             cin >> arr[i];
+            if(arr[i] < 1) is_B2 = false;
+            if(i > 0 && arr[i] <= arr[i-1]) is_B2 = false;
         }
-        vector<int>arr_copy = arr;
-        sort(arr.begin(), arr.end());
-        if(arr[0] < 1){
-            isB2 = false;
-        }
-        else if(arr_copy != arr){
-            isB2 = false;
-        }
-        for(int i=0; i < arr.size()-1; i++){
-            if(arr[i] == arr[i+1]){
-                isB2 = false;
-            }
-        }
-        if(isB2){
-            for(int i=0; i < arr.size(); i++){
-                for(int j=i; j < arr.size(); j++){
-                    if(visited.find(arr[i]+arr[j]) != visited.end() ){
-                        isB2 = false;
-                        i = arr.size();
+
+        set<int>sums;
+        if(is_B2){
+            for(int i = 0; i < arr.size() - 1; i++){
+                for(int j = i; j < arr.size(); j++){
+                    int s = arr[i]+arr[j];
+                    if(sums.count(s)){
+                        is_B2 = false;
                         break;
                     }
-                    visited[arr[i]+arr[j]] = true;
+                    sums.insert(s);
                 }
+                if(!is_B2) break;
             }
         }
 
-        if(!isB2){
-            cout << "Case #" << round <<": It is not a B2-Sequence." << endl << endl;
-        }
-        else{
-            cout << "Case #" << round <<": It is a B2-Sequence." << endl << endl;
-        }
-        round++;
+        if(!is_B2) cout << "Case #" << index++ << ": It is not a B2-Sequence." << endl;
+        else cout << "Case #" << index++ << ": It is a B2-Sequence." << endl;
+        cout <<endl;
     }
 
 }
